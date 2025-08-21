@@ -13,7 +13,7 @@ function FacialExpression({ songs, setSongs }) {
       try {
         await faceapi.nets.tinyFaceDetector.loadFromUri('/models');
         await faceapi.nets.faceExpressionNet.loadFromUri('/models');
-        console.log('Face-API models loaded.');
+        
         startVideo(); 
       } catch (error) {
         console.error('Error loading models:', error);
@@ -70,7 +70,7 @@ function FacialExpression({ songs, setSongs }) {
        
         setCurrentMood(mood);
         
-        axios.get(`http://localhost:3000/songs?mood=${mood}`)
+        axios.get(`${import.meta.env.VITE_API_URL}/songs?mood=${mood}`)
           .then(response => {
             setSongs(response.data.songs);
             setIsDetecting(false); 
